@@ -5,24 +5,23 @@ public class Fibonacci {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Quantos termos deseja mostrar? ");
-        int quantidade = scanner.nextInt();
-
-        if (quantidade < 0) {
-            System.out.println("Digite um número igual ou maior que zero.");
-            scanner.close();
+        System.out.print("Digite o limite máximo da sequência: ");
+        if (!scanner.hasNextBigInteger()) {
+            System.out.println("Digite um número inteiro válido.");
             return;
         }
+        BigInteger limite = scanner.nextBigInteger();
 
         BigInteger anterior = BigInteger.ZERO;
         BigInteger atual = BigInteger.ONE;
+        boolean primeiro = true;
 
-        for (int i = 0; i < quantidade; i++) {
-            System.out.print(anterior);
-
-            if (i < quantidade - 1) {
+        while (anterior.compareTo(limite) <= 0) {
+            if (!primeiro) {
                 System.out.print(" ");
             }
+            System.out.print(anterior);
+            primeiro = false;
 
             BigInteger proximo = anterior.add(atual);
             anterior = atual;
